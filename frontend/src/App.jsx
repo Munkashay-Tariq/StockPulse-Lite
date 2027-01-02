@@ -1,5 +1,15 @@
 import './App.css'
 import { useEffect, useState } from 'react'
+import Chatbot from './Chatbot'
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer
+} from 'recharts'
 function App() {
   const [prediction, setPrediction] = useState(null)
   const [stockCode, setStockCode] = useState('10002')
@@ -21,6 +31,7 @@ useEffect(() => {
     .catch((error) => console.error('Monthly API Error:', error))
 }, [])
 const [products, setProducts] = useState([])
+const [productSearch, setProductSearch] = useState('')
 
 useEffect(() => {
   fetch('http://127.0.0.1:8000/analytics/products?limit=10')
@@ -29,7 +40,7 @@ useEffect(() => {
     .catch((error) => console.error('Products API Error:', error))
 }, [])
 const [countries, setCountries] = useState([])
-
+const [selectedCountry, setSelectedCountry] = useState('All')
 useEffect(() => {
   fetch('http://127.0.0.1:8000/analytics/countries')
     .then((response) => response.json())
@@ -58,6 +69,14 @@ const fetchPrediction = async () => {
     setPredictionLoading(false)
   }
 }
+const filteredCountries =
+  selectedCountry === 'All'
+    ? countries
+    : countries.filter((country) => country.Country === selectedCountry)
+    const filteredProducts = products.filter((product) =>
+  product.Description?.toLowerCase().includes(productSearch.toLowerCase()) ||
+  String(product.StockCode).toLowerCase().includes(productSearch.toLowerCase())
+)
 
   return (
     <div className="dashboard">
@@ -125,6 +144,22 @@ const fetchPrediction = async () => {
         </section>
         <section className="monthly-section">
   <h2>Monthly Sales Analysis</h2>
+  <div className="chart-container">
+  <ResponsiveContainer width="100%" height={350}>
+    <LineChart data={monthly}>
+      <CartesianGrid strokeDasharray="3 3" />
+      <XAxis dataKey="YearMonth" />
+      <YAxis />
+      <Tooltip />
+      <Line
+        type="monotone"
+        dataKey="Revenue"
+        stroke="#2563eb"
+        strokeWidth={3}
+      />
+    </LineChart>
+  </ResponsiveContainer>
+</div>
 
   <div className="monthly-list">
     {monthly.map((item) => (
@@ -138,9 +173,15 @@ const fetchPrediction = async () => {
 </section>
 <section className="products-section">
   <h2>Top 10 Products</h2>
+  <input
+  type="text"
+  placeholder="Search product name or code..."
+  value={productSearch}
+  onChange={(e) => setProductSearch(e.target.value)}
+/>
 
   <div className="products-list">
-    {products.map((product) => (
+    {filteredProducts.map((product) => (
       <div className="product-card" key={product.StockCode}>
         <h3>{product.Description}</h3>
         <p>Product Code: {product.StockCode}</p>
@@ -152,9 +193,20 @@ const fetchPrediction = async () => {
 </section>
 <section className="countries-section">
   <h2>Country-wise Sales</h2>
+  <select
+  value={selectedCountry}
+  onChange={(e) => setSelectedCountry(e.target.value)}
+>
+  <option value="All">All Countries</option>
+  {countries.map((country) => (
+    <option key={country.Country} value={country.Country}>
+      {country.Country}
+    </option>
+  ))}
+</select>
 
   <div className="countries-list">
-    {countries.map((country) => (
+    {filteredCountries.map((country) => (
       <div className="country-card" key={country.Country}>
         <h3>{country.Country}</h3>
         <p>Revenue: ${country.Total_Revenue.toLocaleString()}</p>
@@ -164,6 +216,7 @@ const fetchPrediction = async () => {
     ))}
   </div>
 </section>
+<Chatbot />
       </main>
     </div>
   )
