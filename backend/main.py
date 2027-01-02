@@ -1,6 +1,7 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from routes.analytics import router as analytics_router
 app = FastAPI(
     title="StockPulse Lite API",
     description="Retail Sales Analytics and Prediction API",
@@ -13,6 +14,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(analytics_router)
 @app.get("/")
 def home():
     return {
