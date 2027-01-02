@@ -1,0 +1,183 @@
+#root {
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.dashboard {
+  padding: 30px;
+}
+
+.header {
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #2563eb;
+  font-size: 32px;
+}
+
+.header p {
+  color: #64748b;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card h3 {
+  margin: 0 0 15px;
+  color: #64748b;
+  font-size: 16px;
+}
+
+.stat-card p {
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+@media (max-width: 800px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+.monthly-section {
+  margin-top: 40px;
+}
+
+.monthly-section h2 {
+  margin-bottom: 20px;
+  color: #1e293b;
+}
+
+.monthly-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.monthly-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.monthly-card h3 {
+  color: #2563eb;
+}
+
+.monthly-card p {
+  color: #475569;
+}
+
+@media (max-width: 800px) {
+  .monthly-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .monthly-list {
+    grid-template-columns: 1fr;
+  }
+}
+.products-section {
+  margin-top: 40px;
+}
+
+.products-section h2 {
+  margin-bottom: 20px;
+}
+
+.products-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.product-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.product-card h3 {
+  color: #2563eb;
+  margin-top: 0;
+}
+
+.product-card p {
+  color: #475569;
+}
+
+@media (max-width: 600px) {
+  .products-list {
+    grid-template-columns: 1fr;
+  }
+}
+.countries-section {
+  margin-top: 40px;
+}
+
+.countries-section h2 {
+  margin-bottom: 20px;
+}
+
+.countries-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.country-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.country-card h3 {
+  color: #2563eb;
+  margin-top: 0;
+}
+
+.country-card p {
+  color: #475569;
+}
+
+@media (max-width: 800px) {
+  .countries-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .countries-list {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,119 @@
+import './App.css'
+import { useEffect, useState } from 'react'
+function App() {
+  const [overview, setOverview] = useState(null)
+
+useEffect(() => {
+  fetch('http://127.0.0.1:8000/analytics/overview')
+    .then((response) => response.json())
+    .then((data) => setOverview(data))
+    .catch((error) => console.error('API Error:', error))
+}, [])
+const [monthly, setMonthly] = useState([])
+
+useEffect(() => {
+  fetch('http://127.0.0.1:8000/analytics/monthly')
+    .then((response) => response.json())
+    .then((data) => setMonthly(data))
+    .catch((error) => console.error('Monthly API Error:', error))
+}, [])
+const [products, setProducts] = useState([])
+
+useEffect(() => {
+  fetch('http://127.0.0.1:8000/analytics/products?limit=10')
+    .then((response) => response.json())
+    .then((data) => setProducts(data))
+    .catch((error) => console.error('Products API Error:', error))
+}, [])
+const [countries, setCountries] = useState([])
+
+useEffect(() => {
+  fetch('http://127.0.0.1:8000/analytics/countries')
+    .then((response) => response.json())
+    .then((data) => setCountries(data))
+    .catch((error) => console.error('Countries API Error:', error))
+}, [])
+  return (
+    <div className="dashboard">
+      <header className="header">
+        <h1>StockPulse Lite</h1>
+        <p>Retail Sales Analytics Dashboard</p>
+      </header>
+
+      <main>
+        <section className="stats">
+          <div className="stat-card">
+  <h3>Total Revenue</h3>
+  <p>
+    {overview ? `$${overview.total_revenue.toLocaleString()}` : 'Loading...'}
+  </p>
+</div>
+
+          <div className="stat-card">
+  <h3>Total Orders</h3>
+  <p>
+    {overview ? overview.total_orders.toLocaleString() : 'Loading...'}
+  </p>
+</div>
+
+          <div className="stat-card">
+  <h3>Units Sold</h3>
+  <p>
+    {overview ? overview.total_units_sold.toLocaleString() : 'Loading...'}
+  </p>
+</div>
+
+          <div className="stat-card">
+  <h3>Active Customers</h3>
+  <p>
+    {overview ? overview.active_customers.toLocaleString() : 'Loading...'}
+  </p>
+</div>
+        </section>
+        <section className="monthly-section">
+  <h2>Monthly Sales Analysis</h2>
+
+  <div className="monthly-list">
+    {monthly.map((item) => (
+      <div className="monthly-card" key={item.YearMonth}>
+        <h3>{item.YearMonth}</h3>
+        <p>Revenue: ${item.Revenue.toLocaleString()}</p>
+        <p>Orders: {item.Total_Orders.toLocaleString()}</p>
+      </div>
+    ))}
+  </div>
+</section>
+<section className="products-section">
+  <h2>Top 10 Products</h2>
+
+  <div className="products-list">
+    {products.map((product) => (
+      <div className="product-card" key={product.StockCode}>
+        <h3>{product.Description}</h3>
+        <p>Product Code: {product.StockCode}</p>
+        <p>Revenue: ${product.Total_Revenue.toLocaleString()}</p>
+        <p>Units Sold: {product.Total_Units.toLocaleString()}</p>
+      </div>
+    ))}
+  </div>
+</section>
+<section className="countries-section">
+  <h2>Country-wise Sales</h2>
+
+  <div className="countries-list">
+    {countries.map((country) => (
+      <div className="country-card" key={country.Country}>
+        <h3>{country.Country}</h3>
+        <p>Revenue: ${country.Total_Revenue.toLocaleString()}</p>
+        <p>Units Sold: {country.Total_Units.toLocaleString()}</p>
+        <p>Orders: {country.Unique_Invoices.toLocaleString()}</p>
+      </div>
+    ))}
+  </div>
+</section>
+      </main>
+    </div>
+  )
+}
+
+export default App
