@@ -1,6 +1,9 @@
 import './App.css'
 import { useEffect, useState } from 'react'
 function App() {
+  const [prediction, setPrediction] = useState(null)
+  const [stockCode, setStockCode] = useState('10002')
+  const [predictionLoading, setPredictionLoading] = useState(false)
   const [overview, setOverview] = useState(null)
 
 useEffect(() => {
@@ -33,6 +36,29 @@ useEffect(() => {
     .then((data) => setCountries(data))
     .catch((error) => console.error('Countries API Error:', error))
 }, [])
+
+const fetchPrediction = async () => {
+  setPredictionLoading(true)
+
+  try {
+    const response = await fetch(
+      `http://127.0.0.1:8000/predictions/product/${stockCode}?months_ahead=1`
+    )
+
+    if (!response.ok) {
+      throw new Error('Prediction request failed')
+    }
+
+    const data = await response.json()
+    setPrediction(data)
+  } catch (error) {
+    console.error('Prediction error:', error)
+    alert('Prediction load nahi ho saki. Backend check karo.')
+  } finally {
+    setPredictionLoading(false)
+  }
+}
+
   return (
     <div className="dashboard">
       <header className="header">
@@ -41,6 +67,33 @@ useEffect(() => {
       </header>
 
       <main>
+                <section className="prediction-section">
+          <h2>Product Revenue Prediction</h2>
+
+          <div className="prediction-controls">
+            <input
+              type="text"
+              value={stockCode}
+              onChange={(e) => setStockCode(e.target.value)}
+              placeholder="Enter Product Code"
+            />
+
+            <button onClick={fetchPrediction} disabled={predictionLoading}>
+              {predictionLoading ? 'Predicting...' : 'Predict Revenue'}
+            </button>
+          </div>
+
+          {prediction && (
+            <div className="prediction-card">
+              <h3>Prediction Result</h3>
+              <p>Product Code: {prediction.stock_code}</p>
+              <p>Last Actual Month: {prediction.last_actual_month}</p>
+              <p>Prediction Month: {prediction.prediction_month}</p>
+              <p>Last Actual Revenue: ${prediction.last_actual_revenue.toLocaleString()}</p>
+              <p>Predicted Revenue: ${prediction.predicted_revenue.toLocaleString()}</p>
+            </div>
+          )}
+        </section>
         <section className="stats">
           <div className="stat-card">
   <h3>Total Revenue</h3>

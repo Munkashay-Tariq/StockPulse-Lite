@@ -181,3 +181,52 @@ body {
     grid-template-columns: 1fr;
   }
 }
+.prediction-section {
+  background: white;
+  padding: 25px;
+  margin: 25px 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.prediction-section h2 {
+  margin-bottom: 20px;
+}
+
+.prediction-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.prediction-controls input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.prediction-controls button {
+  padding: 12px 20px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.prediction-controls button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.prediction-card {
+  background: #f1f5f9;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+.prediction-card p {
+  margin: 10px 0;
+}
